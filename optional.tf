@@ -64,6 +64,12 @@ variable "extra_role_policy_json" {
   type        = string
 }
 
+variable "extra_task_execution_role_policy_json" {
+  description = "(optional) Extra IAM policy to attach to the task execution role without replacing defaults. Needed to read the values passed in `secrets`."
+  default     = null
+  type        = string
+}
+
 variable "task_count" {
   description = "(optional) number of tasks to spin up on this schedule."
   default     = 1
@@ -108,7 +114,7 @@ variable "log_group_class" {
 
 variable "propagate_tags" {
   description = "(optional) Specifies whether to propagate the tags from the task definition to the task. Valid values: TASK_DEFINITION or null."
-  default     = "null"
+  default     = null
   type        = string
 }
 
